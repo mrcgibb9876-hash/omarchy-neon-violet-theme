@@ -1,0 +1,53 @@
+// Neon Violet — optional Waybar layout to pair with style.css
+// Copy alongside style.css into ~/.config/waybar/ (back up your own first).
+{
+  "position": "top",
+  "spacing": 0,
+  "height": 30,
+  "margin-top": 2,
+  "reload_style_on_change": true,
+
+  "modules-left":   ["custom/omarchy", "hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right":  ["tray", "network", "pulseaudio", "cpu", "memory", "battery"],
+
+  "custom/omarchy": { "format": "󱄅", "tooltip": false },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%a %d %b}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  "network": {
+    "format-wifi": "  {signalStrength}%",
+    "format-ethernet": "󰈀 ",
+    "format-disconnected": "󰤭 ",
+    "tooltip-format": "{ifname} {ipaddr}"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 ",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pavucontrol"
+  },
+
+  "cpu":     { "format": " {usage}%" },
+  "memory":  { "format": " {}%" },
+
+  "battery": {
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
+  },
+
+  "tray": { "spacing": 8 }
+}

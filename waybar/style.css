@@ -1,0 +1,112 @@
+/* ══════════════════════════════════════════════════════════════
+   Neon Violet — custom Waybar
+   Drop into ~/.config/waybar/  (see theme Readme). Self-contained:
+   colours are hardcoded to the palette so it can't break on a
+   missing theme variable, and it still imports the live theme file
+   so @background/@foreground track theme switches if you keep it.
+   ══════════════════════════════════════════════════════════════ */
+@import "../omarchy/current/theme/waybar.css";
+
+@define-color bg       #0a0a0a;
+@define-color surface  #141018;
+@define-color accent   #B24BFF;
+@define-color lilac    #C77DFF;
+@define-color magenta  #E23DD0;
+@define-color orange   #FF9D3D;
+@define-color red      #E0596F;
+@define-color muted    #4A3A63;
+@define-color text     #D8CBE8;
+
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: "CaskaydiaMono Nerd Font", "JetBrainsMono Nerd Font", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+/* The bar body as a floating pill with an accent glow */
+#waybar > box {
+  background-color: @bg;
+  border: 2px solid alpha(@accent, 0.85);
+  border-radius: 12px;
+  margin: 4px 8px 0 8px;
+  padding: 0 6px;
+  box-shadow: 0 0 10px alpha(@accent, 0.35),
+              inset 0 0 6px alpha(@accent, 0.10);
+}
+
+.modules-left, .modules-center, .modules-right {
+  padding: 0 2px;
+}
+
+/* Every module: subtle neon text glow */
+#clock, #battery, #network, #pulseaudio, #cpu, #memory, #temperature,
+#tray, #custom-omarchy, #custom-update, #idle_inhibitor, #mpris, #window {
+  padding: 2px 10px;
+  margin: 3px 2px;
+  color: @text;
+  text-shadow: 0 0 6px alpha(@accent, 0.55);
+}
+
+/* ── Workspaces ─────────────────────────────────────────────── */
+#workspaces {
+  margin: 3px 4px;
+  padding: 1px;
+  background: alpha(@surface, 0.6);
+  border-radius: 10px;
+}
+#workspaces button {
+  padding: 0 8px;
+  margin: 2px 1px;
+  min-width: 14px;
+  color: @muted;
+  background: transparent;
+  border-radius: 8px;
+  transition: all 0.18s ease-in-out;
+}
+#workspaces button:hover {
+  color: @lilac;
+  background: alpha(@lilac, 0.12);
+  box-shadow: 0 0 8px alpha(@lilac, 0.45);
+}
+#workspaces button.active {
+  color: @bg;
+  background: @accent;
+  box-shadow: 0 0 10px alpha(@accent, 0.7);
+}
+#workspaces button.urgent {
+  color: @bg;
+  background: @red;
+  box-shadow: 0 0 10px alpha(@red, 0.7);
+}
+
+/* ── Clock (center accent) ──────────────────────────────────── */
+#clock {
+  color: @lilac;
+  font-weight: 700;
+  text-shadow: 0 0 8px alpha(@accent, 0.7);
+}
+
+/* ── Status module states ───────────────────────────────────── */
+#battery.charging          { color: @orange;  text-shadow: 0 0 6px alpha(@orange, 0.6); }
+#battery.warning:not(.charging) { color: @orange; }
+#battery.critical:not(.charging) {
+  color: @red;
+  text-shadow: 0 0 8px alpha(@red, 0.8);
+}
+#network.disconnected      { color: @red; }
+#pulseaudio.muted          { color: @muted; }
+#pulseaudio                { color: @magenta; }
+#network                   { color: @lilac; }
+#cpu                       { color: @accent; }
+#memory                    { color: @lilac; }
+#temperature.critical      { color: @red; }
+#custom-omarchy            { color: @accent; font-size: 15px; }
+
+#tray menu { background: @surface; border: 1px solid alpha(@accent, 0.4); }

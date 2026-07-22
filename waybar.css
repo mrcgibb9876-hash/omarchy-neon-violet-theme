@@ -1,0 +1,18 @@
+/* ────────────────────────────────────────────────────────────
+ * Neon Violet — Waybar color contract
+ * Stock Omarchy waybar reads @background + @foreground.
+ * Extra colors are used by the optional custom style in waybar/style.css
+ * ────────────────────────────────────────────────────────────
+ */
+
+@define-color background #0a0a0a;
+@define-color foreground #B24BFF;
+
+@define-color accent     #B24BFF;
+@define-color lilac      #C77DFF;
+@define-color magenta    #E23DD0;
+@define-color orange     #FF9D3D;
+@define-color red        #E0596F;
+@define-color muted      #4A3A63;
+@define-color surface    #141018;
+@define-color text       #D8CBE8;

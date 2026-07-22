@@ -1,0 +1,40 @@
+body.heroic {
+  --background: #0a0a0a;
+  --background-darker: #050505;
+  --background-secondary: #0f0f0f;
+  --background-lighter: #141414;
+  --accent: #C77DFF;
+  --text-default: #D8CBE8;
+  --navbar-accent: #C77DFF;
+  --navbar-active-background: #2E2740;
+  --success: #B24BFF;
+  --success-hover: #B24BFF;
+  --primary: #C77DFF;
+  --primary-hover: #C77DFF;
+  --danger: #E0596F;
+  --danger-hover: #E0596F;
+  --anticheat-supported: #B24BFF;
+  --anticheat-planned: #6B5C82;
+  --icon-disabled: #E0596F;
+  --cancel-button: #E0596F;
+  --anticheat-broken: #E0596F;
+
+  --accent-overlay: var(--accent);
+  --navbar-background: var(--background);
+  --body-background: var(--background-darker);
+  --current-background: var(--body-background);
+  --text-secondary: var(--text-default);
+  --text-tertiary: var(--background);
+  --navbar-active: var(--accent);
+  --input-background: var(--background);
+  --modal-background: var(--body-background);
+  --modal-border: var(--body-background);
+  --anticheat-denied: var(--danger);
+  --anticheat-running: var(--text-default);
+  --text-title: var(--text-default);
+  --icons-background: var(--background-lighter);
+  --action-icon: var(--navbar-accent);
+  --action-icon-hover: var(--text-default);
+  --action-icon-active: var(--accent);
+  --neutral-06: var(--text-default);
+}
